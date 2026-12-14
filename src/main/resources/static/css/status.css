@@ -1,0 +1,7 @@
+/* Order status colours shared by all portals (.status-badge supplies the border / padding). */
+.status-pending   { background: rgba(232,196,69,0.12);  color: #e8c445; border-color: rgba(232,196,69,0.3); }
+.status-confirmed { background: rgba(122,158,245,0.12); color: #7a9ef5; border-color: rgba(122,158,245,0.3); }
+.status-preparing { background: rgba(232,160,69,0.12);  color: #e8a045; border-color: rgba(232,160,69,0.3); }
+.status-ready     { background: rgba(92,184,92,0.12);   color: #5cb85c; border-color: rgba(92,184,92,0.3); }
+.status-completed { background: rgba(63,185,80,0.12);   color: #3fb950; border-color: rgba(63,185,80,0.3); }
+.status-cancelled { background: rgba(224,92,92,0.12);   color: #e05c5c; border-color: rgba(224,92,92,0.3); }

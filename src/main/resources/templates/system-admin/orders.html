@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('All Orders — FoodSlot Admin', '/css/system-admin.css,/css/sa/orders.css,/css/sa/common.css')}"></head>
+<body>
+<aside th:replace="~{fragments/system-admin :: sidebar('orders')}"></aside>
+<main class="main">
+  <div class="page-header"><div><h1>All Orders</h1><p>System-wide order log</p></div></div>
+
+  <!-- FILTERS -->
+  <form th:action="@{/system-admin/orders}" method="get" class="filters">
+    <select name="status">
+      <option value="">All Statuses</option>
+      <option th:each="s : ${statuses}" th:value="${s.dbValue}" th:text="${s.label}"
+              th:selected="${filterStatus != null and filterStatus == s}">Status</option>
+    </select>
+    <select name="restaurant_id">
+      <option value="">All Restaurants</option>
+      <option th:each="r : ${restaurants}" th:value="${r.id}" th:text="${r.name}"
+              th:selected="${filterRestaurant != null and filterRestaurant == r.id}">Restaurant</option>
+    </select>
+    <input type="date" name="date" th:value="${filterDate}">
+    <button type="submit" class="btn btn-primary">Filter</button>
+    <a th:if="${filterStatus != null or filterDate != null or filterRestaurant != null}" th:href="@{/system-admin/orders}"
+       class="btn btn-ghost" style="text-decoration:none;">Clear</a>
+  </form>
+
+  <!-- SUMMARY ROW -->
+  <div class="total-row">
+    <div class="total-item"><strong th:text="${orders.size()}">0</strong> Orders shown</div>
+    <div class="total-item"><strong style="color:var(--accent-light);" th:text="${@fmt.money(totalValue)}">₹0.00</strong> Total value</div>
+    <div class="total-item"><strong th:text="${pendingCount}">0</strong> Pending</div>
+    <div class="total-item"><strong th:text="${completedCount}">0</strong> Completed</div>
+    <div class="total-item"><strong th:text="${cancelledCount}">0</strong> Cancelled</div>
+  </div>
+  <p style="font-size:0.75rem;color:var(--muted);margin:-0.5rem 0 1rem;" th:if="${orders.size() >= limit}"
+     th:text="'Showing the latest ' + ${limit} + ' orders. Use the filters to narrow the list.'"></p>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div class="empty-state" th:if="${orders.isEmpty()}">No orders match your filters.</div>
+    <table class="data-table" th:unless="${orders.isEmpty()}">
+      <thead>
+        <tr><th>#</th><th>Customer</th><th>Restaurant</th><th>Location</th><th>Slot</th><th>Items</th><th>Amount</th><th>Status</th><th>Placed</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="o : ${orders}">
+          <td style="color:var(--muted);"><a class="row-link" th:href="@{/system-admin/orders/{id}(id=${o.orderId})}" th:text="'#' + ${o.orderId}">#1</a></td>
+          <td>
+            <div style="font-weight:500;" th:text="${o.customerName}">Customer</div>
+            <div style="font-size:0.75rem;color:var(--muted);" th:text="${o.customerPhone}"></div>
+          </td>
+          <td style="font-size:0.85rem;" th:text="${o.restaurantName}">Restaurant</td>
+          <td style="font-size:0.78rem;color:var(--muted);" th:text="${o.locationName}">Location</td>
+          <td style="font-size:0.78rem;color:var(--muted);">
+            <span th:text="${@fmt.dateShort(o.slotDate)}">01 Jan</span><br>
+            <span th:text="${@fmt.time(o.startTime)} + '–' + ${@fmt.time(o.endTime)}">12:00 PM–1:00 PM</span>
+          </td>
+          <td style="color:var(--muted);" th:text="${o.itemCount}">1</td>
+          <td style="color:var(--accent-light);font-weight:600;" th:text="${@fmt.money(o.totalAmount)}">₹0.00</td>
+          <td><span class="badge" th:classappend="${o.status.cssClass}" th:text="${o.status.label}">Pending</span></td>
+          <td style="font-size:0.75rem;color:var(--muted);" th:text="${@fmt.dateTime(o.placedAt)}">01 Jan, 12:00 PM</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<script th:src="@{/js/ui.js}"></script>
+</body>
+</html>

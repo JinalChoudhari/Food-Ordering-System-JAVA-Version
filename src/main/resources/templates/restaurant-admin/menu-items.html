@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Menu Items — Restaurant Admin', '/css/restaurant-admin.css,/css/ra/menu-items.css,/css/ra/common.css')}"></head>
+<body>
+
+<aside th:replace="~{fragments/restaurant-admin :: sidebar('menu')}"></aside>
+
+<main class="main">
+  <h1>Menu Items</h1>
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+
+  <div class="layout">
+    <div class="card">
+      <div class="card-title" th:text="${editingId != null} ? 'Edit Menu Item' : 'Add Menu Item'">Add Menu Item</div>
+      <form th:action="${editingId != null} ? @{/restaurant-admin/menu-items/{id}/edit(id=${editingId})} : @{/restaurant-admin/menu-items}"
+            th:object="${form}" method="post">
+        <div class="form-group">
+          <label>Item Name *</label>
+          <input type="text" th:field="*{itemName}" placeholder="e.g. Butter Chicken" maxlength="150" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea th:field="*{description}" placeholder="Brief description..." maxlength="2000"></textarea>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label>Price (₹) *</label>
+            <input type="number" th:field="*{price}" min="1" step="0.01" placeholder="0.00" required>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select th:field="*{categoryId}">
+              <option value="">— None —</option>
+              <option th:each="c : ${categories}" th:value="${c.category.id}" th:text="${c.category.categoryName}">Category</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer;">
+            <input type="checkbox" th:field="*{available}" style="width:auto;"> Available to customers
+          </label>
+        </div>
+        <button type="submit" class="btn-add" th:text="${editingId != null} ? 'Save Changes' : '+ Add Item'">+ Add Item</button>
+        <a th:if="${editingId != null}" th:href="@{/restaurant-admin/menu-items}" class="back-link" style="margin:0.75rem 0 0 0.25rem;">Cancel</a>
+      </form>
+    </div>
+
+    <div>
+      <div class="empty-state" th:if="${items.isEmpty()}">No menu items yet. Add your first item.</div>
+      <table class="items-table" th:unless="${items.isEmpty()}">
+        <thead><tr><th>Item</th><th>Category</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr th:each="item : ${items}">
+            <td>
+              <div class="item-name" th:text="${item.itemName}">Item</div>
+              <div class="item-desc" th:if="${item.description != null and !item.description.isEmpty()}" th:text="${item.description}"></div>
+            </td>
+            <td>
+              <span class="cat-tag" th:if="${item.category != null}" th:text="${item.category.categoryName}">Category</span>
+              <span class="no-cat" th:if="${item.category == null}">Uncategorized</span>
+            </td>
+            <td class="price" th:text="${@fmt.money(item.price)}">₹0.00</td>
+            <td>
+              <span th:class="'avail-badge ' + (${item.available} ? 'avail-yes' : 'avail-no')" th:text="${item.available} ? 'Available' : 'Hidden'">Available</span>
+            </td>
+            <td>
+              <a th:href="@{/restaurant-admin/menu-items(edit=${item.id})}" class="action-btn" style="text-decoration:none;display:inline-block;">Edit</a>
+              <form th:action="@{/restaurant-admin/menu-items/{id}/toggle(id=${item.id})}" method="post" style="display:inline">
+                <button type="submit" class="action-btn" th:text="${item.available} ? 'Hide' : 'Show'">Hide</button>
+              </form>
+              <form th:action="@{/restaurant-admin/menu-items/{id}/delete(id=${item.id})}" method="post" style="display:inline"
+                    data-confirm="Remove this item?">
+                <button type="submit" class="action-btn danger">Remove</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script th:src="@{/js/ui.js}"></script>
+<script th:src="@{/js/restaurant-admin.js}"></script>
+</body>
+</html>

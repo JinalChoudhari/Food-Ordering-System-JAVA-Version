@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Restaurant Admins — FoodSlot Admin', '/css/system-admin.css,/css/sa/common.css')}"></head>
+<body>
+<aside th:replace="~{fragments/system-admin :: sidebar('admins')}"></aside>
+<main class="main">
+  <div class="page-header"><div><h1>Restaurant Admins</h1><p th:text="${admins.size()} + ' admin accounts'">0 admin accounts</p></div></div>
+
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+
+  <div class="layout-split">
+    <!-- ADD / EDIT FORM -->
+    <div class="card">
+      <div class="card-title" th:text="${editingId != null} ? 'Edit Admin Account' : 'Create Admin Account'">Create Admin Account</div>
+      <form th:action="${editingId != null} ? @{/system-admin/admins/{id}/edit(id=${editingId})} : @{/system-admin/admins}"
+            th:object="${form}" method="post" autocomplete="off">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" th:field="*{fullName}" placeholder="Admin's full name" maxlength="100" required>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" th:field="*{email}" placeholder="admin@restaurant.com" maxlength="100" required>
+        </div>
+        <div class="form-group">
+          <label th:text="${editingId != null} ? 'New Password (leave blank to keep current)' : 'Password * (min 6 chars)'">Password * (min 6 chars)</label>
+          <input type="password" th:field="*{password}" th:placeholder="${editingId != null} ? 'Unchanged' : 'Set a password'"
+                 maxlength="72" autocomplete="new-password" th:required="${editingId == null}">
+        </div>
+        <div class="form-group">
+          <label>Assign to Restaurant *</label>
+          <select th:field="*{restaurantId}" required>
+            <option value="">— Select Restaurant —</option>
+            <option th:each="r : ${restaurants}" th:value="${r.id}" th:text="${r.name}">Restaurant</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;"
+                th:text="${editingId != null} ? 'Save Changes' : '+ Create Admin'">+ Create Admin</button>
+        <a th:if="${editingId != null}" th:href="@{/system-admin/admins}" class="back-link" style="margin:0.75rem 0 0 0;">Cancel</a>
+      </form>
+    </div>
+
+    <!-- LIST -->
+    <div class="card">
+      <div class="card-title">All Admin Accounts</div>
+      <div class="empty-state" th:if="${admins.isEmpty()}">No admin accounts yet.</div>
+      <table class="data-table" th:unless="${admins.isEmpty()}">
+        <thead><tr><th>Name</th><th>Email</th><th>Restaurant</th><th>Created</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr th:each="a : ${admins}">
+            <td style="font-weight:500;" th:text="${a.fullName}">Name</td>
+            <td style="color:var(--muted);font-size:0.82rem;" th:text="${a.email}">email</td>
+            <td><span class="badge badge-purple" th:text="${a.restaurant.name}">Restaurant</span></td>
+            <td style="color:var(--muted);font-size:0.78rem;" th:text="${@fmt.date(a.createdAt)}">01 Jan 2026</td>
+            <td>
+              <a th:href="@{/system-admin/admins(edit=${a.id})}" class="btn btn-ghost btn-sm" style="text-decoration:none;">Edit</a>
+              <form th:action="@{/system-admin/admins/{id}/delete(id=${a.id})}" method="post" style="display:inline" data-confirm="Remove this admin account?">
+                <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<script th:src="@{/js/ui.js}"></script>
+<script th:src="@{/js/system-admin.js}"></script>
+</body>
+</html>

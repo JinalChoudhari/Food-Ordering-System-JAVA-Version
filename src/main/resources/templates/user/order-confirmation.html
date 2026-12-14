@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Order #' + ${order.id} + ' — FoodSlot', '/css/main.css,/css/user/order-confirmation.css')}"></head>
+<body class="bg-texture">
+<form th:replace="~{fragments/layout :: logoutForm('/user/logout')}"></form>
+<nav class="nav">
+  <a th:href="@{/user/dashboard}" class="nav-brand">Food<em>Slot</em></a>
+  <div class="nav-actions">
+    <a th:href="@{/user/orders}" class="nav-link">My Orders</a>
+    <a href="#" class="nav-link" onclick="document.getElementById('logoutForm').submit();return false;">Logout</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="status-hero" data-animate>
+    <span class="status-icon" th:text="${order.status.icon}">⏳</span>
+    <h1 th:text="${order.status.label}">Pending</h1>
+    <p th:text="${order.status.description}">Waiting for restaurant confirmation</p>
+    <span class="order-ref" th:text="'ORDER #' + ${order.reference}">ORDER #000001</span>
+  </div>
+
+  <div class="info-grid" data-animate>
+    <div class="info-block">
+      <div class="info-block-label">Restaurant</div>
+      <div class="info-block-value"><span th:text="${order.restaurant.name}">Restaurant</span>
+        <div class="sub" th:if="${order.restaurant.contactPhone != null}" th:text="${order.restaurant.contactPhone}"></div>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-label">Location</div>
+      <div class="info-block-value"><span th:text="${order.location.locationName}">Area</span>
+        <div class="sub" th:text="${order.location.city}">City</div>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-label">Time Slot</div>
+      <div class="info-block-value"><span th:text="${@fmt.dayLong(order.slot.slotDate)}">Mon, 01 Jan 2026</span>
+        <div class="sub" th:text="${@fmt.range(order.slot.startTime, order.slot.endTime)}">12:00 PM – 1:00 PM</div>
+      </div>
+    </div>
+    <div class="info-block">
+      <div class="info-block-label">Placed At</div>
+      <div class="info-block-value"><span th:text="${@fmt.date(order.placedAt)}">01 Jan 2026</span>
+        <div class="sub" th:text="${@fmt.time(order.placedAt)}">12:00 PM</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="items-card" data-animate>
+    <div class="items-header">Order Summary</div>
+    <div class="item-row" th:each="line : ${lines}">
+      <div>
+        <div class="item-name" th:text="${line.itemName}">Item</div>
+        <div class="item-qty" th:text="'× ' + ${line.quantity} + ' @ ' + ${@fmt.money(line.unitPrice)}">× 1 @ ₹0.00</div>
+      </div>
+      <div class="item-sub" th:text="${@fmt.money(line.subtotal)}">₹0.00</div>
+    </div>
+    <div class="total-row"><span>Total Amount</span><span th:text="${@fmt.money(order.totalAmount)}">₹0.00</span></div>
+  </div>
+
+  <div class="notes-card" data-animate th:if="${order.specialNotes != null and !order.specialNotes.isEmpty()}">
+    <div class="notes-label">Special Instructions</div>
+    <div class="notes-text">"<span th:text="${order.specialNotes}">notes</span>"</div>
+  </div>
+
+  <div class="actions" data-animate>
+    <a th:href="@{/user/orders}" class="btn btn-outline">← All Orders</a>
+    <button type="button" onclick="window.print()" class="btn btn-outline">🖨 Print</button>
+    <a th:href="@{/user/dashboard}" class="btn btn-primary">Order Again</a>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+<script th:src="@{/js/ui.js}"></script>
+</body>
+</html>

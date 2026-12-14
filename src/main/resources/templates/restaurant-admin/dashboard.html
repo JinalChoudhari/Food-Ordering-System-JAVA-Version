@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard — ' + ${me.restaurantName}, '/css/restaurant-admin.css,/css/ra/dashboard.css,/css/ra/common.css')}"></head>
+<body>
+
+<aside th:replace="~{fragments/restaurant-admin :: sidebar('dashboard')}"></aside>
+
+<main class="main">
+  <div class="page-header">
+    <div>
+      <h1>Today's Overview</h1>
+      <p>Welcome back, <span th:text="${me.displayName}">Admin</span></p>
+    </div>
+    <div class="date-badge" th:text="${@fmt.dayLong(d.today)}">Mon, 01 Jan 2026</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Orders Today</div>
+      <div class="stat-value" th:text="${d.ordersToday}">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pending</div>
+      <div class="stat-value orange" th:text="${d.pending}">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">In Progress</div>
+      <div class="stat-value blue" th:text="${d.inProgress}">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Revenue Today</div>
+      <div class="stat-value green" th:text="${@fmt.money0(d.revenueToday)}">₹0</div>
+    </div>
+  </div>
+
+  <!-- TODAY'S ORDERS -->
+  <div class="section-title">Today's Orders</div>
+
+  <div class="empty-state" th:if="${d.orders.isEmpty()}">No orders received today yet.</div>
+
+  <table class="orders-table" th:unless="${d.orders.isEmpty()}">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Customer</th>
+        <th>Slot</th>
+        <th>Items</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Update</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="o : ${d.orders}">
+        <td style="color:var(--muted);"><a class="detail-link" th:href="@{/restaurant-admin/orders/{id}(id=${o.orderId})}" th:text="'#' + ${o.orderId}">#1</a></td>
+        <td>
+          <div class="customer-name" th:text="${o.customerName}">Customer</div>
+          <div class="customer-phone" th:text="${o.customerPhone}"></div>
+        </td>
+        <td>
+          <div class="slot-time" th:text="${@fmt.range(o.startTime, o.endTime)}">12:00 PM – 1:00 PM</div>
+        </td>
+        <td>
+          <button type="button" class="items-toggle" th:attr="data-order-id=${o.orderId}" th:text="${o.itemCount} + ' item(s) ▾'">1 item(s) ▾</button>
+          <div class="items-detail" th:id="'items-' + ${o.orderId}">Loading...</div>
+        </td>
+        <td class="amount" th:text="${@fmt.money(o.totalAmount)}">₹0.00</td>
+        <td><span class="status-badge" th:classappend="${o.status.cssClass}" th:text="${o.status.label}">Pending</span></td>
+        <td>
+          <select class="status-select" th:unless="${o.status.closed}" th:attr="data-order-id=${o.orderId}">
+            <option value="">— Change —</option>
+            <th:block th:each="s : ${statuses}">
+              <option th:if="${s != o.status}" th:value="${s.dbValue}" th:text="${s.label}">Status</option>
+            </th:block>
+          </select>
+          <span th:if="${o.status.closed}" style="color:var(--muted);font-size:0.78rem;">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+
+<script th:src="@{/js/ui.js}"></script>
+<script th:src="@{/js/restaurant-admin.js}"></script>
+</body>
+</html>

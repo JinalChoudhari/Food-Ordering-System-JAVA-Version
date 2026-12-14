@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Orders — FoodSlot', '/css/user/orders.css')}"></head>
+<body>
+<form th:replace="~{fragments/layout :: logoutForm('/user/logout')}"></form>
+<nav>
+  <div class="nav-brand">FoodSlot</div>
+  <div class="nav-links">
+    <a th:href="@{/user/dashboard}">Home</a>
+    <a href="#" onclick="document.getElementById('logoutForm').submit();return false;">Logout</a>
+  </div>
+</nav>
+<main>
+  <h1>My Orders</h1>
+  <p class="sub">Track and manage your orders</p>
+
+  <div class="empty-state" th:if="${orders.isEmpty()}">
+    <div class="icon">🧾</div>
+    <p>No orders yet.</p>
+    <a th:href="@{/user/dashboard}" class="btn-primary">Browse Restaurants</a>
+  </div>
+
+  <div class="order-card" th:each="o : ${orders}" th:id="'order-' + ${o.orderId}">
+    <div class="order-top">
+      <div>
+        <div class="order-restaurant" th:text="${o.restaurantName}">Restaurant</div>
+        <div class="order-id" th:text="'Order #' + ${o.orderId}">Order #1</div>
+      </div>
+      <span class="status-badge" th:classappend="${o.status.cssClass}" th:text="${o.status.label}">Pending</span>
+    </div>
+    <div class="order-meta">
+      <span>📍 <span th:text="${o.locationName}">Location</span></span>
+      <span>⏰ <span th:text="${@fmt.weekday(o.slotDate)} + ', ' + ${@fmt.range(o.startTime, o.endTime)}">Mon 01 Jan, 12:00 PM – 1:00 PM</span></span>
+      <span>🍽️ <span th:text="${o.itemCount} + ' item' + (${o.itemCount} > 1 ? 's' : '')">1 item</span></span>
+      <span>💰 <span th:text="${@fmt.money(o.totalAmount)}">₹0.00</span></span>
+    </div>
+    <div class="order-actions">
+      <a th:href="@{/user/orders/{id}(id=${o.orderId})}" class="btn-view">View Receipt</a>
+      <button type="button" class="btn-cancel" th:if="${o.canCancel}" th:attr="data-order-id=${o.orderId}">Cancel Order</button>
+    </div>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script th:src="@{/js/ui.js}"></script>
+<script th:src="@{/js/orders.js}"></script>
+</body>
+</html>

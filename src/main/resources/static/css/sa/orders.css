@@ -1,0 +1,5 @@
+.filters{display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;align-items:center;}
+  .filters select,.filters input{background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:0.55rem 0.9rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;width:auto;}
+  .total-row{display:flex;gap:2rem;padding:1rem;background:var(--surface2);border-radius:10px;margin-bottom:1.25rem;flex-wrap:wrap;}
+  .total-item{font-size:0.82rem;color:var(--muted);}
+  .total-item strong{color:var(--text);display:block;font-size:1rem;}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${row.customer.fullName} + ' — FoodSlot Admin', '/css/system-admin.css,/css/sa/common.css')}"></head>
+<body>
+<aside th:replace="~{fragments/system-admin :: sidebar('customers')}"></aside>
+<main class="main">
+  <a th:href="@{/system-admin/customers}" class="back-link">← All Customers</a>
+  <div class="page-header"><div><h1 th:text="${row.customer.fullName}">Customer</h1><p th:text="${row.customer.email}">email</p></div></div>
+
+  <div class="detail-grid">
+    <div class="detail-block">
+      <div class="label">Phone</div>
+      <div class="value" th:text="${row.customer.phone != null ? row.customer.phone : '—'}">—</div>
+    </div>
+    <div class="detail-block">
+      <div class="label">Location</div>
+      <div class="value" th:text="${row.customer.location != null ? row.customer.location.displayName : '—'}">—</div>
+    </div>
+    <div class="detail-block">
+      <div class="label">Orders (not cancelled)</div>
+      <div class="value" th:text="${row.totalOrders}">0</div>
+    </div>
+    <div class="detail-block">
+      <div class="label">Total Spent</div>
+      <div class="value" th:text="${@fmt.money(row.totalSpent)}">₹0.00</div>
+      <div class="sub" th:text="'Joined ' + ${@fmt.date(row.customer.createdAt)}">Joined</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <div class="card-title" style="padding:1rem 1.25rem 0;">Order History</div>
+    <div class="empty-state" th:if="${orders.isEmpty()}">This customer has not placed any orders.</div>
+    <table class="data-table" th:unless="${orders.isEmpty()}">
+      <thead><tr><th>#</th><th>Restaurant</th><th>Slot</th><th>Items</th><th>Amount</th><th>Status</th><th>Placed</th></tr></thead>
+      <tbody>
+        <tr th:each="o : ${orders}">
+          <td><a class="row-link" th:href="@{/system-admin/orders/{id}(id=${o.orderId})}" th:text="'#' + ${o.orderId}">#1</a></td>
+          <td th:text="${o.restaurantName}">Restaurant</td>
+          <td style="font-size:0.78rem;color:var(--muted);"><span th:text="${@fmt.dateShort(o.slotDate)}">01 Jan</span><br><span th:text="${@fmt.range(o.startTime, o.endTime)}">12:00 PM – 1:00 PM</span></td>
+          <td style="color:var(--muted);" th:text="${o.itemCount}">1</td>
+          <td style="color:var(--accent-light);font-weight:600;" th:text="${@fmt.money(o.totalAmount)}">₹0.00</td>
+          <td><span class="badge" th:classappend="${o.status.cssClass}" th:text="${o.status.label}">Pending</span></td>
+          <td style="font-size:0.75rem;color:var(--muted);" th:text="${@fmt.dateTime(o.placedAt)}">01 Jan, 12:00 PM</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<script th:src="@{/js/ui.js}"></script>
+</body>
+</html>

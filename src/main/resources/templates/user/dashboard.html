@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard — FoodSlot', '/css/user/dashboard.css')}"></head>
+<body>
+<form th:replace="~{fragments/layout :: logoutForm('/user/logout')}"></form>
+
+<nav>
+  <div class="nav-brand">🍴 FoodSlot</div>
+  <div class="nav-user">
+    <span>👤 <span th:text="${me.displayName}">Customer</span></span>
+    <div class="nav-links">
+      <a th:href="@{/user/orders}">My Orders</a>
+      <a href="#" onclick="document.getElementById('logoutForm').submit();return false;">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Find food, <span>your way</span></h1>
+  <p>Select your location to discover available restaurants and time slots</p>
+
+  <form th:action="@{/user/dashboard}" method="get" class="location-bar">
+    <select name="location_id" required>
+      <option value="">📍 Choose your location...</option>
+      <option th:each="loc : ${locations}" th:value="${loc.id}" th:text="${loc.displayName}"
+              th:selected="${selectedLocation != null and selectedLocation.id == loc.id}"></option>
+    </select>
+    <button type="submit" class="btn-go">Find Restaurants →</button>
+  </form>
+</div>
+
+<main>
+  <div class="flash" th:if="${welcome}" th:text="'Welcome back, ' + ${me.displayName} + '!'"></div>
+
+  <th:block th:if="${selectedLocation != null}">
+    <div class="section-header">
+      <h2>Restaurants in <span th:text="${selectedLocation.displayName}">Location</span></h2>
+      <p th:text="${cards.size()} + ' restaurant' + (${cards.size()} != 1 ? 's' : '') + ' found'">0 restaurants found</p>
+    </div>
+
+    <div class="empty-state" th:if="${cards.isEmpty()}">
+      <div class="icon">🍽️</div>
+      <p>No restaurants available in this area yet.</p>
+    </div>
+
+    <div class="restaurant-grid" th:unless="${cards.isEmpty()}">
+      <a th:each="c : ${cards}" th:href="@{/user/menu(restaurant_id=${c.restaurant.id},location_id=${selectedLocation.id})}"
+         class="restaurant-card">
+        <div class="card-img" th:text="${c.emoji}">🍛</div>
+        <div class="card-body">
+          <div class="card-name" th:text="${c.restaurant.name}">Restaurant</div>
+          <div class="card-desc" th:text="${c.restaurant.description != null ? c.restaurant.description : 'Delicious food awaits'}">Description</div>
+          <div class="card-meta">
+            <span class="badge badge-slots" th:if="${c.availableSlots > 0}"
+                  th:text="'⏰ ' + ${c.availableSlots} + ' slot' + (${c.availableSlots} > 1 ? 's' : '') + ' available'">slots</span>
+            <span class="badge badge-none" th:unless="${c.availableSlots > 0}">No slots today</span>
+            <span class="card-cta">View Menu →</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </th:block>
+
+  <div class="empty-state" th:if="${selectedLocation == null}">
+    <div class="icon">📍</div>
+    <p>Select a location above to see nearby restaurants</p>
+  </div>
+</main>
+
+</body>
+</html>

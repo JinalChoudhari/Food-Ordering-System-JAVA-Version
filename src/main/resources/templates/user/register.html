@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Register — FoodSlot', '/css/user/register.css')}"></head>
+<body>
+<div class="card">
+  <div class="brand">🍴 FoodSlot</div>
+  <div class="subtitle">Create your account to start ordering</div>
+
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+
+  <form th:action="@{/user/register}" th:object="${form}" method="post" novalidate>
+    <div class="form-group">
+      <label>Full Name *</label>
+      <input type="text" th:field="*{fullName}" placeholder="Your full name" maxlength="100" required>
+    </div>
+
+    <div class="form-group">
+      <label>Email Address *</label>
+      <input type="email" th:field="*{email}" placeholder="you@example.com" maxlength="100" required>
+    </div>
+
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" th:field="*{phone}" placeholder="10-digit mobile number" maxlength="15">
+    </div>
+
+    <div class="form-group">
+      <label>Your Location</label>
+      <select th:field="*{locationId}">
+        <option value="">— Select your area —</option>
+        <option th:each="loc : ${locations}" th:value="${loc.id}" th:text="${loc.displayName}"></option>
+      </select>
+    </div>
+
+    <div class="row">
+      <div class="form-group">
+        <label>Password *</label>
+        <input type="password" th:field="*{password}" placeholder="Min 6 characters" maxlength="72" required>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password *</label>
+        <input type="password" th:field="*{confirmPassword}" placeholder="Repeat password" maxlength="72" required>
+      </div>
+    </div>
+
+    <button type="submit" class="btn">Create Account</button>
+  </form>
+
+  <div class="login-link">Already have an account? <a th:href="@{/user/login}">Log in</a></div>
+</div>
+</body>
+</html>

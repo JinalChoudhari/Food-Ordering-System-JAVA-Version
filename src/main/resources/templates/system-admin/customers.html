@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Customers — FoodSlot Admin', '/css/system-admin.css,/css/sa/common.css')}"></head>
+<body>
+<aside th:replace="~{fragments/system-admin :: sidebar('customers')}"></aside>
+<main class="main">
+  <div class="page-header">
+    <div><h1>Registered Customers</h1><p th:text="${rows.size()} + ' customer' + (${rows.size()} != 1 ? 's' : '')">0 customers</p></div>
+  </div>
+
+  <!-- SEARCH -->
+  <form th:action="@{/system-admin/customers}" method="get" style="display:flex;gap:0.75rem;margin-bottom:1.5rem;">
+    <input type="text" name="q" placeholder="Search by name or email..." th:value="${q}" style="max-width:360px;">
+    <button type="submit" class="btn btn-primary">Search</button>
+    <a th:if="${!q.isEmpty()}" th:href="@{/system-admin/customers}" class="btn btn-ghost" style="text-decoration:none;">Clear</a>
+  </form>
+
+  <div class="card">
+    <div class="empty-state" th:if="${rows.isEmpty()}">No customers found.</div>
+    <table class="data-table" th:unless="${rows.isEmpty()}">
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Phone</th><th>Location</th><th>Orders</th><th>Total Spent</th><th>Joined</th></tr>
+      </thead>
+      <tbody>
+        <tr th:each="r : ${rows}">
+          <td style="font-weight:500;"><a class="row-link" th:href="@{/system-admin/customers/{id}(id=${r.customer.id})}" th:text="${r.customer.fullName}">Name</a></td>
+          <td style="color:var(--muted);font-size:0.82rem;" th:text="${r.customer.email}">email</td>
+          <td style="color:var(--muted);font-size:0.82rem;" th:text="${r.customer.phone != null ? r.customer.phone : '—'}">—</td>
+          <td style="font-size:0.82rem;">
+            <span th:if="${r.customer.location != null}" th:text="${r.customer.location.displayName}">Location</span>
+            <span th:if="${r.customer.location == null}" style="color:var(--muted)">—</span>
+          </td>
+          <td><span class="badge badge-orange" th:text="${r.totalOrders}">0</span></td>
+          <td style="color:var(--accent-light);font-weight:600;" th:text="${@fmt.money0(r.totalSpent)}">₹0</td>
+          <td style="color:var(--muted);font-size:0.78rem;" th:text="${@fmt.date(r.customer.createdAt)}">01 Jan 2026</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+<script th:src="@{/js/ui.js}"></script>
+</body>
+</html>

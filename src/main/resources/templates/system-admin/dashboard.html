@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('System Dashboard — FoodSlot Admin', '/css/system-admin.css,/css/sa/dashboard.css,/css/sa/common.css')}"></head>
+<body>
+<aside th:replace="~{fragments/system-admin :: sidebar('dashboard')}"></aside>
+<main class="main">
+  <div class="page-header">
+    <div>
+      <h1>System Overview</h1>
+      <p>Welcome back, <span th:text="${me.displayName}">Admin</span></p>
+    </div>
+    <div class="date-badge" th:text="${@fmt.dayLong(#temporals.createToday())}">Mon, 01 Jan 2026</div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Restaurants</div>
+      <div class="stat-value purple" th:text="${d.totalRestaurants}">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Registered Customers</div>
+      <div class="stat-value blue" th:text="${d.totalCustomers}">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Orders</div>
+      <div class="stat-value orange" th:text="${d.totalOrders}">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Revenue</div>
+      <div class="stat-value green" th:text="${@fmt.money0(d.totalRevenue)}">₹0</div>
+    </div>
+  </div>
+
+  <!-- SECONDARY STATS -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;">
+    <div class="stat-card" style="padding:1rem 1.25rem;">
+      <div class="stat-label">Locations</div>
+      <div style="font-size:1.4rem;font-weight:700;color:var(--accent-light);" th:text="${d.totalLocations}">0</div>
+    </div>
+    <div class="stat-card" style="padding:1rem 1.25rem;">
+      <div class="stat-label">Orders Today</div>
+      <div style="font-size:1.4rem;font-weight:700;color:var(--accent-light);" th:text="${d.ordersToday}">0</div>
+    </div>
+    <div class="stat-card" style="padding:1rem 1.25rem;">
+      <div class="stat-label">Pending Orders</div>
+      <div style="font-size:1.4rem;font-weight:700;color:var(--warning);" th:text="${d.pendingOrders}">0</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <!-- ORDER STATUS BREAKDOWN -->
+    <div class="card">
+      <div class="card-title">Orders by Status</div>
+      <div class="status-pill-grid">
+        <div th:each="sc : ${d.statusCounts}" class="status-pill" th:classappend="${sc.status.cssClass}">
+          <span th:text="${sc.status.label}">Pending</span> <strong th:text="${sc.count}">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP RESTAURANTS -->
+    <div class="card">
+      <div class="card-title">Top Restaurants by Orders</div>
+      <div class="top-rest-bar" th:each="tr : ${d.topRestaurants}">
+        <div class="rest-name" th:text="${tr.name}">Restaurant</div>
+        <div class="rest-bar-wrap"><div class="rest-bar-fill" th:style="'width:' + ${tr.percent} + '%'"></div></div>
+        <div class="rest-count" th:text="${tr.orders}">0</div>
+      </div>
+      <div style="color:var(--muted);font-size:0.85rem;" th:if="${d.topRestaurants.isEmpty()}">No data yet.</div>
+    </div>
+  </div>
+
+  <!-- RECENT ORDERS -->
+  <div class="card">
+    <div class="card-title">Recent Orders</div>
+    <div class="empty-state" th:if="${d.recentOrders.isEmpty()}">No orders placed yet.</div>
+    <th:block th:unless="${d.recentOrders.isEmpty()}">
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Customer</th><th>Restaurant</th><th>Slot Date</th><th>Amount</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr th:each="o : ${d.recentOrders}">
+            <td style="color:var(--muted);"><a class="row-link" th:href="@{/system-admin/orders/{id}(id=${o.orderId})}" th:text="'#' + ${o.orderId}">#1</a></td>
+            <td th:text="${o.customerName}">Customer</td>
+            <td th:text="${o.restaurantName}">Restaurant</td>
+            <td style="color:var(--muted);" th:text="${@fmt.date(o.slotDate)}">01 Jan 2026</td>
+            <td style="color:var(--accent-light);font-weight:600;" th:text="${@fmt.money(o.totalAmount)}">₹0.00</td>
+            <td><span class="badge" th:classappend="${o.status.cssClass}" th:text="${o.status.label}">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="margin-top:1rem;"><a th:href="@{/system-admin/orders}" style="color:var(--accent-light);font-size:0.85rem;text-decoration:none;">View all orders →</a></div>
+    </th:block>
+  </div>
+</main>
+<script th:src="@{/js/ui.js}"></script>
+<script th:src="@{/js/system-admin.js}"></script>
+</body>
+</html>

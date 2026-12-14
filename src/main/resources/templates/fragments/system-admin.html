@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- System admin sidebar. active = dashboard | orders | restaurants | locations | admins | customers -->
+<aside th:fragment="sidebar(active)" class="sidebar">
+  <div class="sidebar-brand">FoodSlot</div>
+  <div class="sidebar-role">System Admin Panel</div>
+
+  <div class="sidebar-section">Overview</div>
+  <a th:href="@{/system-admin/dashboard}" th:class="'nav-item ' + (${active} == 'dashboard' ? 'active' : '')"><span class="icon">📊</span> Dashboard</a>
+  <a th:href="@{/system-admin/orders}" th:class="'nav-item ' + (${active} == 'orders' ? 'active' : '')"><span class="icon">🧾</span> All Orders</a>
+
+  <div class="sidebar-section">Management</div>
+  <a th:href="@{/system-admin/restaurants}" th:class="'nav-item ' + (${active} == 'restaurants' ? 'active' : '')"><span class="icon">🏪</span> Restaurants</a>
+  <a th:href="@{/system-admin/locations}" th:class="'nav-item ' + (${active} == 'locations' ? 'active' : '')"><span class="icon">📍</span> Locations</a>
+  <a th:href="@{/system-admin/admins}" th:class="'nav-item ' + (${active} == 'admins' ? 'active' : '')"><span class="icon">👤</span> Restaurant Admins</a>
+  <a th:href="@{/system-admin/customers}" th:class="'nav-item ' + (${active} == 'customers' ? 'active' : '')"><span class="icon">👥</span> Customers</a>
+
+  <a href="#" class="logout-btn" onclick="document.getElementById('logoutForm').submit();return false;"><span class="icon">🚪</span> Logout</a>
+  <form id="logoutForm" th:action="@{/system-admin/logout}" method="post" hidden></form>
+</aside>
+
+</body>
+</html>

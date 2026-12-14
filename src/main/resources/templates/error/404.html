@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Page not found — FoodSlot', '/css/main.css,/css/error.css')}"></head>
+<body class="bg-texture">
+  <div class="giant" data-animate>404</div>
+  <h1 data-animate>Page not found</h1>
+  <p data-animate>The page you're looking for doesn't exist or has been moved.</p>
+  <div class="actions" data-animate>
+    <a th:href="@{/}" class="btn btn-primary">Go Home</a>
+    <a href="javascript:history.back()" class="btn btn-outline">Go Back</a>
+  </div>
+<script th:src="@{/js/ui.js}"></script>
+</body>
+</html>

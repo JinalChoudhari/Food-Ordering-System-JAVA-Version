@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Access denied — FoodSlot', '/css/main.css,/css/error.css')}"></head>
+<body class="bg-texture">
+  <div class="giant" data-animate>403</div>
+  <h1 data-animate>Access denied</h1>
+  <p data-animate>You don't have permission to open this page.</p>
+  <div class="actions" data-animate>
+    <a th:href="@{/}" class="btn btn-primary">Go Home</a>
+    <a href="javascript:history.back()" class="btn btn-outline">Go Back</a>
+  </div>
+<script th:src="@{/js/ui.js}"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Time Slots — Restaurant Admin', '/css/restaurant-admin.css,/css/ra/timeslots.css,/css/ra/common.css')}"></head>
+<body>
+
+<aside th:replace="~{fragments/restaurant-admin :: sidebar('timeslots')}"></aside>
+
+<main class="main">
+  <h1>Time Slot Management</h1>
+
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+
+  <div class="layout">
+    <!-- ADD FORM -->
+    <div class="card">
+      <div class="card-title">Add New Slot</div>
+      <form th:action="@{/restaurant-admin/timeslots}" th:object="${form}" method="post">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" th:field="*{slotDate}" th:min="${today}" required>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label>Start Time</label>
+            <input type="time" th:field="*{startTime}" required>
+          </div>
+          <div class="form-group">
+            <label>End Time</label>
+            <input type="time" th:field="*{endTime}" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Max Orders</label>
+          <input type="number" th:field="*{maxOrders}" min="1" max="100" required>
+        </div>
+        <button type="submit" class="btn-add">+ Add Time Slot</button>
+      </form>
+    </div>
+
+    <!-- SLOT LIST -->
+    <div>
+      <div class="empty-state" th:if="${slots.isEmpty()}">No upcoming time slots. Add your first slot on the left.</div>
+      <div class="slot-list" th:unless="${slots.isEmpty()}">
+        <div th:each="s : ${slots}" th:class="'slot-item' + (${!s.available} ? ' disabled' : '')">
+          <div class="slot-info">
+            <div class="slot-date" th:text="${@fmt.dayLong(s.date)}">Mon, 01 Jan 2026</div>
+            <div class="slot-time" th:text="${@fmt.range(s.start, s.end)}">12:00 PM – 1:00 PM</div>
+            <div class="slot-cap" th:text="${s.booked} + ' / ' + ${s.maxOrders} + ' orders booked'">0 / 10 orders booked</div>
+            <div class="capacity-bar"><div th:class="'capacity-fill' + (${s.full} ? ' full' : '')" th:style="'width:' + ${s.percent} + '%'"></div></div>
+          </div>
+          <div class="slot-actions">
+            <form th:action="@{/restaurant-admin/timeslots/{id}/toggle(id=${s.slotId})}" method="post" style="display:inline">
+              <button type="submit" th:class="'toggle-btn ' + (${s.available} ? 'on' : 'off')" th:text="${s.available} ? 'Open' : 'Closed'">Open</button>
+            </form>
+            <form th:if="${s.booked == 0}" th:action="@{/restaurant-admin/timeslots/{id}/delete(id=${s.slotId})}" method="post"
+                  style="display:inline" data-confirm="Delete this slot?">
+              <button type="submit" class="delete-btn">Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script th:src="@{/js/ui.js}"></script>
+<script th:src="@{/js/restaurant-admin.js}"></script>
+</body>
+</html>

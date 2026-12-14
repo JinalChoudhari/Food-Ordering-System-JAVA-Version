@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('All Orders — Restaurant Admin', '/css/restaurant-admin.css,/css/ra/orders.css,/css/ra/common.css')}"></head>
+<body>
+
+<aside th:replace="~{fragments/restaurant-admin :: sidebar('orders')}"></aside>
+
+<main class="main">
+  <div class="page-header">
+    <h1>All Orders</h1>
+  </div>
+
+  <form th:action="@{/restaurant-admin/orders}" method="get" class="filters">
+    <select name="status">
+      <option value="">All Statuses</option>
+      <option th:each="s : ${statuses}" th:value="${s.dbValue}" th:text="${s.label}"
+              th:selected="${filterStatus != null and filterStatus == s}">Status</option>
+    </select>
+    <input type="date" name="date" th:value="${filterDate}">
+    <button type="submit">Filter</button>
+    <a th:href="@{/restaurant-admin/orders}" class="clear" th:if="${filterStatus != null or filterDate != null}">✕ Clear</a>
+  </form>
+
+  <div class="empty-state" th:if="${orders.isEmpty()}">No orders found for the selected filters.</div>
+
+  <table class="orders-table" th:unless="${orders.isEmpty()}">
+    <thead>
+      <tr>
+        <th>#</th><th>Customer</th><th>Date &amp; Slot</th><th>Items</th><th>Amount</th><th>Status</th><th>Update</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="o : ${orders}">
+        <td style="color:var(--muted);"><a class="detail-link" th:href="@{/restaurant-admin/orders/{id}(id=${o.orderId})}" th:text="'#' + ${o.orderId}">#1</a></td>
+        <td>
+          <div style="font-weight:500;" th:text="${o.customerName}">Customer</div>
+          <div style="font-size:0.78rem;color:var(--muted);" th:text="${o.customerPhone}"></div>
+        </td>
+        <td>
+          <div th:text="${@fmt.date(o.slotDate)}">01 Jan 2026</div>
+          <div style="font-size:0.78rem;color:var(--muted);" th:text="${@fmt.time(o.startTime)} + '–' + ${@fmt.time(o.endTime)}">12:00 PM–1:00 PM</div>
+        </td>
+        <td>
+          <button type="button" class="items-toggle" th:attr="data-order-id=${o.orderId}" th:text="${o.itemCount} + ' item(s) ▾'">1 item(s) ▾</button>
+          <div class="items-detail" th:id="'items-' + ${o.orderId}">Loading...</div>
+          <div class="notes" th:if="${o.specialNotes != null and !o.specialNotes.isEmpty()}" th:text="'Note: ' + ${o.specialNotes}"></div>
+        </td>
+        <td class="amount" th:text="${@fmt.money(o.totalAmount)}">₹0.00</td>
+        <td><span class="status-badge" th:classappend="${o.status.cssClass}" th:text="${o.status.label}">Pending</span></td>
+        <td>
+          <select class="status-select" th:unless="${o.status.closed}" th:attr="data-order-id=${o.orderId}">
+            <option value="">Change</option>
+            <th:block th:each="s : ${statuses}">
+              <option th:if="${s != o.status}" th:value="${s.dbValue}" th:text="${s.label}">Status</option>
+            </th:block>
+          </select>
+          <span th:if="${o.status.closed}" style="color:var(--muted);font-size:0.78rem;">—</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</main>
+
+<script th:src="@{/js/ui.js}"></script>
+<script th:src="@{/js/restaurant-admin.js}"></script>
+</body>
+</html>

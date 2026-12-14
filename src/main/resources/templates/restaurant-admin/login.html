@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Restaurant Admin Login', '/css/ra/login.css')}"></head>
+<body>
+<div class="card">
+  <div class="brand">FoodSlot</div>
+  <div class="role-tag">Restaurant Admin Portal</div>
+  <div class="alert" th:if="${error}" th:text="${error}"></div>
+  <div class="alert" th:if="${success}" th:text="${success}"
+       style="background:rgba(63,185,80,0.1);border-color:rgba(63,185,80,0.3);color:#3fb950;"></div>
+  <form th:action="@{/restaurant-admin/login}" method="post" novalidate>
+    <div class="form-group">
+      <label>Admin Email</label>
+      <input type="email" name="email" placeholder="admin@restaurant.com" required autofocus>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Your password" required>
+    </div>
+    <button type="submit" class="btn">Sign In to Dashboard</button>
+  </form>
+</div>
+</body>
+</html>

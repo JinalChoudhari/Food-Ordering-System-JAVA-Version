@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Restaurants — FoodSlot Admin', '/css/system-admin.css,/css/sa/common.css')}"></head>
+<body>
+<aside th:replace="~{fragments/system-admin :: sidebar('restaurants')}"></aside>
+<main class="main">
+  <div class="page-header"><div><h1>Restaurants</h1><p th:text="${rows.size()} + ' registered'">0 registered</p></div></div>
+
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+
+  <div class="layout-split">
+    <!-- ADD / EDIT FORM -->
+    <div class="card">
+      <div class="card-title" th:text="${editingId != null} ? 'Edit Restaurant' : 'Add Restaurant'">Add Restaurant</div>
+      <form th:action="${editingId != null} ? @{/system-admin/restaurants/{id}/edit(id=${editingId})} : @{/system-admin/restaurants}"
+            th:object="${form}" method="post">
+        <div class="form-group">
+          <label>Restaurant Name *</label>
+          <input type="text" th:field="*{name}" placeholder="e.g. Spice Garden" maxlength="150" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea th:field="*{description}" placeholder="Short description..." maxlength="2000"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Location *</label>
+          <select th:field="*{locationId}" required>
+            <option value="">— Select Location —</option>
+            <option th:each="l : ${locations}" th:value="${l.id}" th:text="${l.displayName}">Location</option>
+          </select>
+        </div>
+        <div class="form-row col2">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" th:field="*{contactPhone}" placeholder="10-digit number" maxlength="15">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" th:field="*{email}" placeholder="contact@rest.com" maxlength="100">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;"
+                th:text="${editingId != null} ? 'Save Changes' : '+ Add Restaurant'">+ Add Restaurant</button>
+        <a th:if="${editingId != null}" th:href="@{/system-admin/restaurants}" class="back-link" style="margin:0.75rem 0 0 0;">Cancel</a>
+      </form>
+    </div>
+
+    <!-- LIST -->
+    <div class="card">
+      <div class="card-title">All Restaurants</div>
+      <div class="empty-state" th:if="${rows.isEmpty()}">No restaurants yet.</div>
+      <table class="data-table" th:unless="${rows.isEmpty()}">
+        <thead><tr><th>Name</th><th>Location</th><th>Orders</th><th>Admins</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${rows}">
+            <td>
+              <div style="font-weight:500;" th:text="${r.restaurant.name}">Name</div>
+              <div style="font-size:0.75rem;color:var(--muted);" th:if="${r.restaurant.contactPhone != null}" th:text="${r.restaurant.contactPhone}"></div>
+            </td>
+            <td style="color:var(--muted);font-size:0.82rem;" th:text="${r.restaurant.location.displayName}">Location</td>
+            <td style="color:var(--accent-light);" th:text="${r.totalOrders}">0</td>
+            <td th:text="${r.adminCount}">0</td>
+            <td><span th:class="'badge ' + (${r.restaurant.active} ? 'badge-active' : 'badge-inactive')" th:text="${r.restaurant.active} ? 'Active' : 'Inactive'">Active</span></td>
+            <td>
+              <a th:href="@{/system-admin/restaurants(edit=${r.restaurant.id})}" class="btn btn-ghost btn-sm" style="text-decoration:none;">Edit</a>
+              <form th:action="@{/system-admin/restaurants/{id}/toggle(id=${r.restaurant.id})}" method="post" style="display:inline">
+                <button type="submit" class="btn btn-ghost btn-sm" th:text="${r.restaurant.active} ? 'Disable' : 'Enable'">Disable</button>
+              </form>
+              <form th:action="@{/system-admin/restaurants/{id}/delete(id=${r.restaurant.id})}" method="post" style="display:inline"
+                    data-confirm="Delete this restaurant and all its data?">
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<script th:src="@{/js/ui.js}"></script>
+<script th:src="@{/js/system-admin.js}"></script>
+</body>
+</html>

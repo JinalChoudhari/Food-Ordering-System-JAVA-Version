@@ -1,0 +1,14 @@
+/* Additions used by the Spring version of the system admin portal */
+.status-pill.status-pending,.status-pill.status-confirmed,.status-pill.status-preparing,
+.status-pill.status-ready,.status-pill.status-completed,.status-pill.status-cancelled{border:1px solid;}
+.badge[class*="status-"]{border:1px solid;}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.detail-block{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;}
+.detail-block .label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.35rem;}
+.detail-block .value{font-size:0.95rem;}
+.detail-block .sub{font-size:0.78rem;color:var(--muted);margin-top:0.15rem;}
+.back-link{color:var(--muted);text-decoration:none;font-size:0.85rem;display:inline-block;margin-bottom:1rem;}
+.back-link:hover{color:var(--accent-light);}
+.row-link{color:var(--accent-light);text-decoration:none;}
+.row-link:hover{text-decoration:underline;}
+.rest-list{display:flex;flex-wrap:wrap;gap:0.3rem;}

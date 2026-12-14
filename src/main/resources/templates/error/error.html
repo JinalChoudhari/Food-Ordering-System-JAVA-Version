@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Something went wrong — FoodSlot', '/css/main.css,/css/error.css')}"></head>
+<body class="bg-texture">
+  <div class="giant" data-animate>500</div>
+  <h1 data-animate>Something went wrong</h1>
+  <p data-animate>An unexpected error occurred. Please try again in a moment.</p>
+  <div class="actions" data-animate>
+    <a th:href="@{/}" class="btn btn-primary">Go Home</a>
+    <a href="javascript:history.back()" class="btn btn-outline">Go Back</a>
+  </div>
+<script th:src="@{/js/ui.js}"></script>
+</body>
+</html>

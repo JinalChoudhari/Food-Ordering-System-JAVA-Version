@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Restaurant admin sidebar. active = dashboard | orders | timeslots | menu | categories -->
+<aside th:fragment="sidebar(active)" class="sidebar">
+  <div class="sidebar-brand">FoodSlot</div>
+  <div class="sidebar-rest"><span th:text="${me.restaurantName}">Restaurant</span><br><span style="color:var(--accent);font-size:0.7rem;">Restaurant Admin</span></div>
+
+  <div class="sidebar-section">Operations</div>
+  <a th:href="@{/restaurant-admin/dashboard}" th:class="'nav-item' + (${active} == 'dashboard' ? ' active' : '')"><span class="icon">📊</span> Dashboard</a>
+  <a th:href="@{/restaurant-admin/orders}" th:class="'nav-item' + (${active} == 'orders' ? ' active' : '')"><span class="icon">🧾</span> All Orders</a>
+  <a th:href="@{/restaurant-admin/timeslots}" th:class="'nav-item' + (${active} == 'timeslots' ? ' active' : '')"><span class="icon">⏰</span> Time Slots</a>
+
+  <div class="sidebar-section">Menu</div>
+  <a th:href="@{/restaurant-admin/menu-items}" th:class="'nav-item' + (${active} == 'menu' ? ' active' : '')"><span class="icon">🍽️</span> Menu Items</a>
+  <a th:href="@{/restaurant-admin/categories}" th:class="'nav-item' + (${active} == 'categories' ? ' active' : '')"><span class="icon">📂</span> Categories</a>
+
+  <a href="#" class="logout-btn" onclick="document.getElementById('logoutForm').submit();return false;"><span class="icon">🚪</span> Logout</a>
+  <form id="logoutForm" th:action="@{/restaurant-admin/logout}" method="post" hidden></form>
+</aside>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Order #' + ${order.id} + ' — Restaurant Admin', '/css/restaurant-admin.css,/css/ra/orders.css,/css/ra/common.css')}"></head>
+<body>
+
+<aside th:replace="~{fragments/restaurant-admin :: sidebar('orders')}"></aside>
+
+<main class="main">
+  <a th:href="@{/restaurant-admin/orders}" class="back-link">← All Orders</a>
+  <div class="page-header">
+    <h1 th:text="'Order #' + ${order.reference}">Order #000001</h1>
+    <span class="status-badge" th:classappend="${order.status.cssClass}" th:text="${order.status.label}">Pending</span>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-block">
+      <div class="label">Customer</div>
+      <div class="value" th:text="${order.customer.fullName}">Customer</div>
+      <div class="sub" th:text="${order.customer.phone}"></div>
+      <div class="sub" th:text="${order.customer.email}"></div>
+    </div>
+    <div class="detail-block">
+      <div class="label">Time Slot</div>
+      <div class="value" th:text="${@fmt.dayLong(order.slot.slotDate)}">Mon, 01 Jan 2026</div>
+      <div class="sub" th:text="${@fmt.range(order.slot.startTime, order.slot.endTime)}">12:00 PM – 1:00 PM</div>
+    </div>
+    <div class="detail-block">
+      <div class="label">Placed</div>
+      <div class="value" th:text="${@fmt.dateTime(order.placedAt)}">01 Jan, 12:00 PM</div>
+      <div class="sub" th:text="${order.location.displayName}">Location</div>
+    </div>
+    <div class="detail-block">
+      <div class="label">Update Status</div>
+      <div class="value">
+        <select class="status-select" th:unless="${order.status.closed}" th:attr="data-order-id=${order.id}">
+          <option value="">— Change —</option>
+          <th:block th:each="s : ${statuses}">
+            <option th:if="${s != order.status}" th:value="${s.dbValue}" th:text="${s.label}">Status</option>
+          </th:block>
+        </select>
+        <span th:if="${order.status.closed}" style="color:var(--muted);font-size:0.85rem;">This order is closed.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">Items</div>
+  <table class="orders-table">
+    <thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th></tr></thead>
+    <tbody>
+      <tr th:each="l : ${lines}">
+        <td th:text="${l.itemName}">Item</td>
+        <td th:text="${l.quantity}">1</td>
+        <td th:text="${@fmt.money(l.unitPrice)}">₹0.00</td>
+        <td class="amount" th:text="${@fmt.money(l.subtotal)}">₹0.00</td>
+      </tr>
+      <tr>
+        <td colspan="3" style="text-align:right;font-weight:600;">Total</td>
+        <td class="amount" th:text="${@fmt.money(order.totalAmount)}">₹0.00</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="notes" th:if="${order.specialNotes != null and !order.specialNotes.isEmpty()}" th:text="'Note: ' + ${order.specialNotes}"></div>
+</main>
+
+<script th:src="@{/js/ui.js}"></script>
+<script th:src="@{/js/restaurant-admin.js}"></script>
+</body>
+</html>

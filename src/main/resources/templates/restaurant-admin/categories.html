@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Categories — Restaurant Admin', '/css/restaurant-admin.css,/css/ra/categories.css,/css/ra/common.css')}"></head>
+<body>
+
+<aside th:replace="~{fragments/restaurant-admin :: sidebar('categories')}"></aside>
+
+<main class="main">
+  <h1>Categories</h1>
+  <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+  <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+
+  <div class="card">
+    <div class="card-title" th:text="${editingId != null} ? 'Rename Category' : 'Add Category'">Add Category</div>
+    <form th:action="${editingId != null} ? @{/restaurant-admin/categories/{id}/edit(id=${editingId})} : @{/restaurant-admin/categories}"
+          th:object="${form}" method="post">
+      <div class="add-row">
+        <input type="text" th:field="*{categoryName}" placeholder="e.g. Starters, Mains, Desserts" maxlength="100" required>
+        <button type="submit" class="btn-add" th:text="${editingId != null} ? 'Save' : '+ Add'">+ Add</button>
+        <a th:if="${editingId != null}" th:href="@{/restaurant-admin/categories}" class="back-link" style="margin:0 0 0 0.5rem;align-self:center;">Cancel</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Your Categories</div>
+    <div class="empty-state" th:if="${rows.isEmpty()}">No categories yet.</div>
+    <div class="cat-list" th:unless="${rows.isEmpty()}">
+      <div class="cat-item" th:each="r : ${rows}">
+        <div>
+          <div class="cat-name" th:text="${r.category.categoryName}">Category</div>
+          <div class="cat-count" th:text="${r.itemCount} + ' item' + (${r.itemCount} != 1 ? 's' : '')">0 items</div>
+        </div>
+        <div style="display:flex;gap:0.5rem;align-items:center;">
+          <a th:href="@{/restaurant-admin/categories(edit=${r.category.id})}" class="delete-btn" style="text-decoration:none;">Edit</a>
+          <form th:action="@{/restaurant-admin/categories/{id}/delete(id=${r.category.id})}" method="post" data-confirm="Delete this category?">
+            <button type="submit" class="delete-btn" th:disabled="${r.itemCount > 0}"
+                    th:title="${r.itemCount > 0} ? 'Remove all items first' : null">Delete</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script th:src="@{/js/ui.js}"></script>
+<script th:src="@{/js/restaurant-admin.js}"></script>
+</body>
+</html>

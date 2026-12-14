@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Order #' + ${order.id} + ' — FoodSlot Admin', '/css/system-admin.css,/css/sa/common.css')}"></head>
+<body>
+<aside th:replace="~{fragments/system-admin :: sidebar('orders')}"></aside>
+<main class="main">
+  <a th:href="@{/system-admin/orders}" class="back-link">← All Orders</a>
+  <div class="page-header">
+    <div><h1 th:text="'Order #' + ${order.reference}">Order #000001</h1>
+      <p th:text="'Placed ' + ${@fmt.dateTime(order.placedAt)}">Placed</p></div>
+    <span class="badge" th:classappend="${order.status.cssClass}" th:text="${order.status.label}">Pending</span>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-block">
+      <div class="label">Customer</div>
+      <div class="value"><a class="row-link" th:href="@{/system-admin/customers/{id}(id=${order.customer.id})}" th:text="${order.customer.fullName}">Customer</a></div>
+      <div class="sub" th:text="${order.customer.email}">email</div>
+      <div class="sub" th:text="${order.customer.phone}"></div>
+    </div>
+    <div class="detail-block">
+      <div class="label">Restaurant</div>
+      <div class="value" th:text="${order.restaurant.name}">Restaurant</div>
+      <div class="sub" th:text="${order.restaurant.contactPhone}"></div>
+    </div>
+    <div class="detail-block">
+      <div class="label">Location</div>
+      <div class="value" th:text="${order.location.locationName}">Area</div>
+      <div class="sub" th:text="${order.location.city}">City</div>
+    </div>
+    <div class="detail-block">
+      <div class="label">Time Slot</div>
+      <div class="value" th:text="${@fmt.dayLong(order.slot.slotDate)}">Mon, 01 Jan 2026</div>
+      <div class="sub" th:text="${@fmt.range(order.slot.startTime, order.slot.endTime)}">12:00 PM – 1:00 PM</div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <table class="data-table">
+      <thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th><th>Subtotal</th></tr></thead>
+      <tbody>
+        <tr th:each="l : ${lines}">
+          <td th:text="${l.itemName}">Item</td>
+          <td th:text="${l.quantity}">1</td>
+          <td th:text="${@fmt.money(l.unitPrice)}">₹0.00</td>
+          <td style="color:var(--accent-light);font-weight:600;" th:text="${@fmt.money(l.subtotal)}">₹0.00</td>
+        </tr>
+        <tr>
+          <td colspan="3" style="text-align:right;font-weight:600;">Total</td>
+          <td style="color:var(--accent-light);font-weight:700;" th:text="${@fmt.money(order.totalAmount)}">₹0.00</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="margin-top:1rem;font-size:0.85rem;color:var(--muted);font-style:italic;"
+     th:if="${order.specialNotes != null and !order.specialNotes.isEmpty()}" th:text="'Note: ' + ${order.specialNotes}"></p>
+</main>
+<script th:src="@{/js/ui.js}"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!-- Shared <head>: fonts, favicon, CSRF meta tags (read by ui.js) and the page stylesheets (comma separated list). -->
+<head th:fragment="head(title, styles)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="_csrf" th:if="${_csrf != null}" th:content="${_csrf.token}">
+  <meta name="_csrf_header" th:if="${_csrf != null}" th:content="${_csrf.headerName}">
+  <title th:text="${title}">FoodSlot</title>
+  <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/status.css}">
+  <link rel="stylesheet" th:each="s : ${#strings.listSplit(styles, ',')}" th:href="@{${s}}">
+</head>
+
+<body>
+  <!--
+    Logout is a POST (CSRF protected). Pages keep their original <a class="logout-btn"> link and call
+    document.getElementById('logoutForm').submit() through this hidden form.
+  -->
+  <form th:fragment="logoutForm(url)" id="logoutForm" th:action="@{${url}}" method="post" hidden></form>
+</body>
+</html>

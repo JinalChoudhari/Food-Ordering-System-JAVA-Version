@@ -1,0 +1,12 @@
+:root{--bg:#0d1117;--surface:#161b22;--surface2:#21262d;--border:#30363d;--accent:#3fb950;--accent-light:#56d364;--text:#e6edf3;--muted:#8b949e;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;display:grid;grid-template-columns:220px 1fr;min-height:100vh;}
+.sidebar-brand{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--accent);padding:0.5rem 0.75rem;margin-bottom:0.5rem;}
+.sidebar-rest{font-size:0.78rem;color:var(--muted);padding:0 0.75rem 1rem;border-bottom:1px solid var(--border);margin-bottom:0.5rem;line-height:1.4;}
+.nav-item{display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.75rem;border-radius:8px;text-decoration:none;color:var(--muted);font-size:0.88rem;transition:all 0.15s;}
+.nav-item:hover,.nav-item.active{background:rgba(63,185,80,0.1);color:var(--accent);}
+.sidebar-section{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);padding:0.75rem 0.75rem 0.25rem;margin-top:0.5rem;}
+.logout-btn:hover{color:#f85149;}
+.main{padding:2rem;overflow-y:auto;}
+.sidebar{background:var(--surface);border-right:1px solid var(--border);padding:1.5rem 1rem;display:flex;flex-direction:column;gap:0.25rem;position:sticky;top:0;height:100vh;}
+.logout-btn{margin-top:auto;display:flex;align-items:center;gap:0.6rem;padding:0.6rem 0.75rem;border-radius:8px;color:var(--muted);font-size:0.88rem;text-decoration:none;}

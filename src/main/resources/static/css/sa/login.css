@@ -1,0 +1,15 @@
+:root{--bg:#0a0a0f;--surface:#12121a;--border:#252535;--accent:#8b5cf6;--accent-light:#a78bfa;--text:#f1f0f5;--muted:#7c7c9a;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(139,92,246,0.1) 0%,transparent 60%);pointer-events:none;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:2.5rem;width:100%;max-width:400px;position:relative;}
+  .card::before{content:'';position:absolute;inset:0;border-radius:16px;border:1px solid transparent;background:linear-gradient(135deg,rgba(139,92,246,0.2),transparent) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:destination-out;pointer-events:none;}
+  .brand{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--accent);margin-bottom:0.2rem;}
+  .role-tag{display:inline-block;font-size:0.75rem;background:rgba(139,92,246,0.12);color:var(--accent-light);border:1px solid rgba(139,92,246,0.3);border-radius:20px;padding:0.2rem 0.7rem;margin-bottom:1.5rem;letter-spacing:0.04em;}
+  .form-group{margin-bottom:1.2rem;}
+  label{display:block;font-size:0.78rem;color:var(--muted);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.05em;}
+  input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:0.75rem 1rem;font-family:'DM Sans',sans-serif;font-size:0.95rem;outline:none;transition:border-color 0.2s;}
+  input:focus{border-color:var(--accent);}
+  .alert{padding:0.8rem 1rem;border-radius:8px;font-size:0.88rem;margin-bottom:1.2rem;background:rgba(248,81,73,0.1);border:1px solid rgba(248,81,73,0.3);color:#f85149;}
+  .btn{width:100%;background:var(--accent);color:#fff;border:none;border-radius:8px;padding:0.85rem;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:background 0.2s;margin-top:0.5rem;}
+  .btn:hover{background:var(--accent-light);}

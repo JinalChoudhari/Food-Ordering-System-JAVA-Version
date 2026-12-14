@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('FoodSlot — Order food, your time, your way', '/css/main.css,/css/landing.css')}"></head>
+<body class="bg-texture">
+
+<nav class="nav">
+  <div class="nav-brand">Food<em>Slot</em></div>
+  <div class="nav-actions">
+    <a th:href="@{/user/login}" class="nav-link">Sign In</a>
+    <a th:href="@{/user/register}" class="btn btn-primary btn-sm">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">🍴 Time-Slot Based Ordering</div>
+    <h1 class="hero-title">
+      Food that arrives<br>
+      <em>when it's ready.</em>
+    </h1>
+    <p class="hero-desc">
+      FoodSlot matches your order to a restaurant's real availability. No overcrowded kitchens. No surprise waits. Just food, on time, every time.
+    </p>
+    <div class="hero-ctas">
+      <a th:href="@{/user/register}" class="btn btn-primary btn-lg">Start Ordering →</a>
+      <a th:href="@{/user/login}" class="btn btn-outline btn-lg">Sign In</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="dish-stack">
+      <div class="dish-bg"></div>
+
+      <div class="dish-card dish-card-slot">
+        <div class="dish-meta" style="margin-bottom:0.4rem;">Next available</div>
+        <div class="slot-time">12:00 – 13:00</div>
+        <div style="display:flex;align-items:center;gap:0.4rem;margin-top:0.5rem;">
+          <span class="avail-dot"></span>
+          <span class="dish-meta">6 slots left</span>
+        </div>
+      </div>
+
+      <div class="dish-card dish-card-rest">
+        <div class="dish-meta" style="margin-bottom:0.3rem;">📍 Koregaon Park</div>
+        <div class="dish-name">Spice Garden</div>
+        <div class="dish-meta">North Indian · Chinese</div>
+      </div>
+
+      <div class="dish-card dish-card-main">
+        <div class="dish-emoji">🍛</div>
+        <div class="dish-name">Butter Chicken</div>
+        <div class="dish-meta">Creamy tomato gravy</div>
+        <div class="dish-price">₹280</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-eyebrow">Why FoodSlot</div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">⏰</span>
+      <div class="feature-title">Time-Slot Ordering</div>
+      <p class="feature-desc">Choose a specific time window for your order. Restaurants only accept orders when they have capacity — no more overcrowded kitchens.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📍</span>
+      <div class="feature-title">Location-Based Discovery</div>
+      <p class="feature-desc">Browse restaurants available in your area right now. Every listing is filtered by your selected neighbourhood.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔔</span>
+      <div class="feature-title">Live Status Updates</div>
+      <p class="feature-desc">Track your order from Pending → Confirmed → Preparing → Ready. Always know exactly where your food is.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how">
+  <h2>How it works</h2>
+  <p class="how-sub">Four simple steps from hungry to happy</p>
+  <div class="steps">
+    <div>
+      <div class="step-num">1</div>
+      <div class="step-title">Pick your location</div>
+      <p class="step-desc">Select your area to see nearby restaurants that serve your neighbourhood.</p>
+    </div>
+    <div>
+      <div class="step-num">2</div>
+      <div class="step-title">Choose a time slot</div>
+      <p class="step-desc">Pick from available time windows. Only slots with capacity are shown.</p>
+    </div>
+    <div>
+      <div class="step-num">3</div>
+      <div class="step-title">Build your order</div>
+      <p class="step-desc">Browse the restaurant's menu and add items to your cart.</p>
+    </div>
+    <div>
+      <div class="step-num">4</div>
+      <div class="step-title">Place &amp; track</div>
+      <p class="step-desc">Confirm your order and watch it move through each stage in real-time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="footer-cta">
+  <h2>Ready to order smarter?</h2>
+  <p>Join thousands of customers who never wait for their food.</p>
+  <a th:href="@{/user/register}" class="btn btn-primary btn-lg">Create Free Account →</a>
+</section>
+
+<footer>
+  <span>© <span th:text="${#temporals.year(#temporals.createNow())}">2026</span> FoodSlot</span>
+  <span>Made for <em style="color:var(--gold)">Location &amp; Time-Slot Based Ordering</em></span>
+  <div>
+    <a th:href="@{/restaurant-admin/login}" style="margin-right:1rem;">Restaurant Portal</a>
+    <a th:href="@{/system-admin/login}">System Admin</a>
+  </div>
+</footer>
+
+<script th:src="@{/js/ui.js}"></script>
+</body>
+</html>
