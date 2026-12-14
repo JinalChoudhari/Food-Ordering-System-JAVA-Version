@@ -49,9 +49,6 @@ mysql --version    # 8.x
 
 ## 3. Database setup
 
-The application uses a **new database named `foodslot_java_db`**, so the original PHP database
-(`food_ordering_system`) is never touched and both can live side by side.
-
 **Option A — command line**
 
 ```bash
